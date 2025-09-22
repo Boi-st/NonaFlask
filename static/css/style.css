@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Merriweather', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== Fondo opaco con imagen ===== */
+.background {
+  background: url('/static/img/Background.png') no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0.4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* siempre detrás de todo */
+}
+
+.app {
+  width: 780px;
+  background: rgba(255, 250, 245, 0.98);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #FFEDDA, #FFE6C9);
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 76px;
+  height: 76px;
+  image-rendering: pixelated;
+  border-radius: 12px;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #5A3825;
+}
+
+.subtitle {
+  margin: 0;
+  color: #7a5a44;
+  font-size: 13px;
+}
+
+main {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cocina-wrap {
+  position: relative;
+  height: 420px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cocina-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.chat-window {
+  position: relative;
+  z-index: 2;
+  padding: 18px;
+  overflow: auto;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  margin: 18px;
+}
+
+.msg {
+  margin: 8px 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.msg.user {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 16px;
+  color: #2b2b2b;
+}
+
+.bubble.nona {
+  background: linear-gradient(180deg, #FFF1E0, #FFE8CC);
+  border-color: rgba(160, 110, 70, 0.18);
+  font-weight: 500;
+  color: #4b2f20;
+}
+
+.controls-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+input#msg {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+button#send {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #8f5b3a;
+  color: white;
+  cursor: pointer;
+}
+
+footer {
+  padding: 10px;
+  text-align: center;
+  color: #7a5a44;
+  font-size: 13px;
+  background: linear-gradient(90deg, #FFF8F2, #FFF1E6);
+}
+
+/* ===== Radio Widget ===== */
+.radio-widget {
+  position: fixed;
+  right: 18px;
+  top: 120px;
+  background: rgba(255, 250, 245, 0.9);
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  z-index: 50;
+  width: 180px;
+  font-size: 13px;
+  color: #5a3825;
+}
+
+.radio-header {
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.radio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.radio-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.radio-buttons button {
+  background: #cba77a;
+  color: white;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.radio-volume {
+  width: 100%;
+  appearance: none;
+  height: 8px;
+  background: #d6c4a7;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.radio-volume::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8f5b3a;
+  cursor: pointer;
+  margin-top: -4px;
+}
+
+.radio-volume::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8f5b3a;
+  cursor: pointer;
+}
+
+/* Imagen de la radio */
+.radio-image {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.radio-image img {
+  width: 120px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* ===== Imagen esquina inferior izquierda ===== */
+#corner-image {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  width: 90px;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 20;
+}
+
+#corner-image:hover {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 800px) {
+  .app {
+    width: 95%;
+    height: 95vh;
+  }
+  .cocina-wrap {
+    height: 55vh;
+  }
+}
+

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>La Nona - Chat</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <img src="/static/img/Nona.png" class="avatar" alt="La Nona">
+        <div>
+          <h1>La Nona</h1>
+          <p class="subtitle">Tu abuelita de confianza</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="cocina-wrap">
+        <img src="/static/img/Cocina.png" class="cocina-bg" alt="Cocina">
+        <div id="chat" class="chat-window">
+          <!-- messages will appear here -->
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="quick-commands">
+          <button onclick="sendQuick('Hola Nona!')">👋 Saludo</button>
+          <button onclick="sendQuick('Dame un consejo')">💡 Consejo</button>
+          <button onclick="sendQuick('Cuéntame una historia')">📖 Historia</button>
+          <button onclick="sendQuick('Receta de cocina')">🍲 Receta</button>
+        </div>
+
+        <div class="input-row">
+          <input id="msg" placeholder="Escribe aquí..." autocomplete="off"/>
+          <button id="send">Enviar</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Interfaz de La Nona — prueba local</p>
+    </footer>
+  </div>
+
+  <!-- speaking animation overlays -->
+  <img id="speaking-gif" src="/static/img/Hablando.gif" class="speaking" style="display:none" alt="hablando">
+
+  <!-- radio widget -->
+  <div id="radio-widget" class="radio-widget">
+    <div class="radio-header">Radio Nona 🎶</div>
+    <select id="radio-track">
+      <option value="/static/audio/90sqja6fbqe-soft-rain-sfx-5.mp3">Lluvia suave</option>
+      <option value="/static/audio/quci9693nc-birds-tweeting-sfx-1.mp3">Pájaros</option>
+      <option value="/static/audio/svx4chui5o-library-sfx-10.mp3">Biblioteca</option>
+    </select>
+    <div class="radio-controls">
+      <button id="radio-play">▶︎</button>
+      <button id="radio-pause">❚❚</button>
+      <label>Vol: <input id="radio-vol" type="range" min="0" max="1" step="0.01" value="0.3"></label>
+    </div>
+    <audio id="radio-audio" loop></audio>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // radio setup
+    const audio = document.getElementById('radio-audio');
+    const select = document.getElementById('radio-track');
+    const playBtn = document.getElementById('radio-play');
+    const pauseBtn = document.getElementById('radio-pause');
+    const vol = document.getElementById('radio-vol');
+    audio.src = select.value;
+    audio.volume = parseFloat(vol.value);
+    select.addEventListener('change', ()=>{ audio.src = select.value; audio.play(); });
+    playBtn.addEventListener('click', ()=> audio.play());
+    pauseBtn.addEventListener('click', ()=> audio.pause());
+    vol.addEventListener('input', ()=> audio.volume = parseFloat(vol.value));
+  </script>
+</body>
+</html>
